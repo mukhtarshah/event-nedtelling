@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Hold styr på dagene frem til reisene, konsertene og øyeblikkene du gleder deg til."
+    />
+    <meta name="theme-color" content="#183d35" />
+    <title>Nedtelling — noe fint i vente</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Nedtelling, til toppen">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <path
+              d="M18 5.5v3M18 27.5v3M30.5 18h-3M8.5 18h-3M26.84 9.16l-2.12 2.12M11.28 24.72l-2.12 2.12M26.84 26.84l-2.12-2.12M11.28 11.28 9.16 9.16"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <circle cx="18" cy="18" r="7.5" stroke="currentColor" stroke-width="1.8" />
+            <path
+              d="M18 13.5v4.8l3.2 1.8"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span class="brand-name">nedtelling<span>.</span></span>
+      </a>
+      <button
+        class="header-link"
+        id="openEventDialog"
+        type="button"
+        aria-haspopup="dialog"
+        aria-label="Legg til event"
+      >
+        <span class="header-plus" aria-hidden="true">＋</span>
+        <span>Legg til</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Noe fint i vente</p>
+          <h1 id="hero-title"><em>finna be a movieeee &gt;3</em></h1>
+          <p class="hero-description">
+            Små turer, store planer eller helt vanlige dager du ser frem til.
+            Her får hvert øyeblikk sin egen nedtelling.
+          </p>
+          <a class="hero-action" href="#eventer">
+            Se hva som nærmer seg
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <span class="hero-orbit hero-orbit-one" aria-hidden="true"></span>
+        <span class="hero-orbit hero-orbit-two" aria-hidden="true"></span>
+      </section>
+
+      <div class="page-content">
+        <section class="events-section" id="eventer" aria-label="Eventer">
+          <div class="section-heading">
+            <p class="event-count" id="eventCount">0 eventer</p>
+          </div>
+
+          <p class="page-status" id="pageStatus" role="status" aria-live="polite"></p>
+          <div class="events-grid" id="eventsGrid" aria-live="off"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <span class="empty-state-icon" aria-hidden="true">✳</span>
+            <h3>Her er det plass til noe å glede seg til</h3>
+            <p>Legg til et event, så teller vi ned sammen.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <dialog class="event-dialog" id="eventDialog" aria-labelledby="form-title">
+      <div class="form-card">
+        <div class="dialog-heading">
+          <div class="form-card-heading">
+            <span class="form-icon" aria-hidden="true">＋</span>
+            <p class="eyebrow section-eyebrow">Gjør plass til forventning</p>
+          </div>
+          <button class="dialog-close" id="closeEventDialog" type="button" aria-label="Lukk dialog">
+            ×
+          </button>
+        </div>
+        <h2 id="form-title">Legg til et event</h2>
+        <p class="form-description">Hva gleder du deg til?</p>
+
+        <form id="eventForm">
+          <div class="form-field">
+            <label for="eventTitle">Navn på eventet</label>
+            <input
+              id="eventTitle"
+              name="title"
+              type="text"
+              placeholder="For eksempel: Helgetur til Bergen"
+              maxlength="100"
+              autocomplete="off"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="eventDate">Dato</label>
+            <input id="eventDate" name="date" type="date" required />
+          </div>
+          <button class="submit-button" type="submit">
+            <span>Start nedtellingen</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="privacy-note">
+          <span aria-hidden="true">◌</span>
+          Eventene dine lagres bare i denne nettleseren.
+        </div>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <span>En liten påminnelse om alt det fine som kommer.</span>
+      <span class="footer-year">Laget for å glede seg <span aria-hidden="true">✳</span></span>
+    </footer>
+  </body>
+</html>
